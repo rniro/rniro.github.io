@@ -389,9 +389,9 @@ figcaption {
 .statement {
   grid-column: 1 / 7;
   font-family: var(--serif);
-  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.5;
   letter-spacing: 0;
   text-wrap: balance;
 }
