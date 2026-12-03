@@ -585,6 +585,12 @@ figcaption {
   color: #4a4844;
 }
 
+.games-note {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
 /* ---- footer ---- */
 
 .site-footer {
