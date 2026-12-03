@@ -1,5 +1,5 @@
 /* Mojang が classic.minecraft.net で公開している公式 Minecraft Classic フォント。
-   ゲーム内フォントと同じグリッドのドット文字。日本語グリフは無いためシステムフォントへフォールバック。
+   ゲーム内フォントと同じグリッドのドット文字。英字はこれ、日本語は DotGothic16（OFL）にフォールバック。
    非公式サイトである旨は footer に明記（Minecraft Usage Guidelines）。 */
 @font-face {
   font-family: "Minecraft";
@@ -20,9 +20,9 @@
   --accent: #335d8a;
   --accent-soft: #e9eff5;
 
-  --serif: "Minecraft", "Iowan Old Style", "Palatino", "Hiragino Mincho ProN", "Yu Mincho", "HiraMinProN-W3", "Noto Serif JP", serif;
-  --sans: "Minecraft", "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
-  --mono: "Minecraft", "SF Mono", "Menlo", "Consolas", monospace;
+  --serif: "Minecraft", "DotGothic16", "Iowan Old Style", "Palatino", "Hiragino Mincho ProN", "Yu Mincho", "HiraMinProN-W3", "Noto Serif JP", serif;
+  --sans: "Minecraft", "DotGothic16", "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --mono: "Minecraft", "DotGothic16", "SF Mono", "Menlo", "Consolas", monospace;
 }
 
 *,
