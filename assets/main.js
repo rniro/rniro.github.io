@@ -2,6 +2,7 @@
 (() => {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) return;
+  const mobile = window.matchMedia("(max-width: 640px)").matches;
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -78,14 +79,24 @@
     const ambient = document.createElement("div");
     ambient.className = "pixel-ambient";
     ambient.setAttribute("aria-hidden", "true");
-    for (let i = 0; i < 14; i++) {
+    const count = mobile ? 6 : 14;
+    for (let i = 0; i < count; i++) {
       const block = document.createElement("i");
       block.style.setProperty("--x", (i * 37) % 97);
       block.style.setProperty("--y", (i * 61) % 83);
-      block.style.setProperty("--d", i * 0.7);
+      block.style.setProperty("--d", i * (mobile ? 1.4 : 0.7));
       ambient.appendChild(block);
     }
     hero.appendChild(ambient);
+
+    // スマホだけに軽いスクロール誘導を出す
+    if (mobile) {
+      const cue = document.createElement("div");
+      cue.className = "scroll-cue";
+      cue.setAttribute("aria-hidden", "true");
+      cue.innerHTML = "<span>SCROLL</span><i></i>";
+      hero.appendChild(cue);
+    }
   }
 
   // セクション間に流れるテープ（2枚複製でシームレス）
