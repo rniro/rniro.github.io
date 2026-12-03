@@ -1,3 +1,14 @@
+/* Mojang が classic.minecraft.net で公開している公式 Minecraft Classic フォント。
+   ゲーム内フォントと同じグリッドのドット文字。日本語グリフは無いためシステムフォントへフォールバック。
+   非公式サイトである旨は footer に明記（Minecraft Usage Guidelines）。 */
+@font-face {
+  font-family: "Minecraft";
+  src: url("./assets/fonts/minecraftfont.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* 無彩色（約90%）+ アクセント1色（青） */
   --paper: #f6f5f2;
@@ -9,9 +20,9 @@
   --accent: #335d8a;
   --accent-soft: #e9eff5;
 
-  --serif: "Iowan Old Style", "Palatino", "Hiragino Mincho ProN", "Yu Mincho", "HiraMinProN-W3", "Noto Serif JP", serif;
-  --sans: "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
-  --mono: "SF Mono", "Menlo", "Consolas", monospace;
+  --serif: "Minecraft", "Iowan Old Style", "Palatino", "Hiragino Mincho ProN", "Yu Mincho", "HiraMinProN-W3", "Noto Serif JP", serif;
+  --sans: "Minecraft", "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --mono: "Minecraft", "SF Mono", "Menlo", "Consolas", monospace;
 }
 
 *,
@@ -140,9 +151,9 @@ ul {
 
 .wordmark {
   font-family: var(--serif);
-  font-size: 1.375rem;
+  font-size: 1.5rem;
   font-weight: 400;
-  letter-spacing: -0.04em;
+  letter-spacing: 0.02em;
   line-height: 1;
 }
 
@@ -225,11 +236,11 @@ nav a:hover {
 
 h1 {
   font-family: var(--serif);
-  font-size: clamp(5.5rem, 13vw, 11rem);
+  font-size: clamp(4.5rem, 11vw, 9rem);
   font-weight: 400;
   line-height: 1.2;
-  letter-spacing: -0.055em;
-  margin-left: -0.04em;
+  letter-spacing: 0.01em;
+  margin-left: 0;
   font-feature-settings: "palt" 0;
 }
 
@@ -241,9 +252,9 @@ h1 {
 
 .lead {
   font-family: var(--serif);
-  font-size: clamp(1.625rem, 2.6vw, 2.25rem);
-  line-height: 1.35;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.5;
+  letter-spacing: 0;
   text-wrap: balance;
   margin-bottom: 1.75rem;
 }
@@ -379,10 +390,10 @@ figcaption {
 .statement {
   grid-column: 1 / 7;
   font-family: var(--serif);
-  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
   font-weight: 400;
-  line-height: 1.28;
-  letter-spacing: -0.03em;
+  line-height: 1.45;
+  letter-spacing: 0;
   text-wrap: balance;
 }
 
@@ -448,10 +459,10 @@ figcaption {
 .feature-title {
   grid-column: 1 / 6;
   font-family: var(--serif);
-  font-size: clamp(2.75rem, 6vw, 4.75rem);
+  font-size: clamp(2.25rem, 5vw, 4rem);
   font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.04em;
+  line-height: 1.3;
+  letter-spacing: 0;
 }
 
 .feature-body {
@@ -505,10 +516,10 @@ figcaption {
 
 .work-item h3 {
   font-family: var(--serif);
-  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
   font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+  line-height: 1.35;
+  letter-spacing: 0;
   margin-bottom: 1.25rem;
 }
 
@@ -548,14 +559,14 @@ figcaption {
 
 .game-title {
   font-family: var(--serif);
-  font-size: clamp(3rem, 7vw, 6rem);
+  font-size: clamp(2.5rem, 6vw, 5rem);
   font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.04em;
+  line-height: 1.3;
+  letter-spacing: 0;
 }
 
 .game-offset .game-title {
-  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
   color: #4a4844;
 }
 
@@ -579,6 +590,13 @@ figcaption {
 
 .footer-note {
   color: var(--muted);
+}
+
+.disclaimer {
+  flex-basis: 100%;
+  font-size: 0.625rem;
+  line-height: 1.6;
+  color: var(--rule-strong);
 }
 
 .site-footer a {
