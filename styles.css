@@ -1,9 +1,8 @@
-/* Mojang が classic.minecraft.net で公開している公式 Minecraft Classic フォント。
-   ゲーム内フォントと同じグリッドのドット文字。英字はこれ、日本語は DotGothic16（OFL）にフォールバック。
-   非公式サイトである旨は footer に明記（Minecraft Usage Guidelines）。 */
+/* Monocraft（Idrees Hassan / SIL OFL 1.1、ライセンスは assets/fonts/OFL.txt）。
+   Minecraft 風のドット文字。英字はこれ、日本語は DotGothic16（OFL）にフォールバック。 */
 @font-face {
-  font-family: "Minecraft";
-  src: url("./assets/fonts/minecraftfont.woff") format("woff");
+  font-family: "Monocraft";
+  src: url("./assets/fonts/monocraft.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -20,9 +19,9 @@
   --accent: #335d8a;
   --accent-soft: #e9eff5;
 
-  --serif: "Minecraft", "DotGothic16", "Iowan Old Style", "Palatino", "Hiragino Mincho ProN", "Yu Mincho", "HiraMinProN-W3", "Noto Serif JP", serif;
-  --sans: "Minecraft", "DotGothic16", "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
-  --mono: "Minecraft", "DotGothic16", "SF Mono", "Menlo", "Consolas", monospace;
+  --serif: "Monocraft", "DotGothic16", "Iowan Old Style", "Palatino", "Hiragino Mincho ProN", "Yu Mincho", "HiraMinProN-W3", "Noto Serif JP", serif;
+  --sans: "Monocraft", "DotGothic16", "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --mono: "Monocraft", "DotGothic16", "SF Mono", "Menlo", "Consolas", monospace;
 }
 
 *,
@@ -178,8 +177,8 @@ nav a:hover {
 
 .nav-index {
   font-family: var(--mono);
-  font-size: 0.625rem;
-  color: var(--rule-strong);
+  font-size: 0.6875rem;
+  color: var(--muted);
   letter-spacing: 0.04em;
 }
 
@@ -592,13 +591,6 @@ figcaption {
   color: var(--muted);
 }
 
-.disclaimer {
-  flex-basis: 100%;
-  font-size: 0.625rem;
-  line-height: 1.6;
-  color: var(--rule-strong);
-}
-
 .site-footer a {
   display: inline-flex;
   align-items: baseline;
@@ -753,8 +745,15 @@ h1 {
 
 .build-char {
   display: inline-block;
+}
+
+/* 表示前は枠線だけ。表示された瞬間に塗りつぶして組み上がる */
+.build-target:not(.is-visible) .build-char {
   color: transparent;
   -webkit-text-stroke: 2px var(--ink);
+}
+
+.build-target.is-visible .build-char {
   animation: build-char 900ms steps(6, end) both;
   animation-delay: calc(100ms + var(--i) * 90ms);
 }
@@ -795,6 +794,9 @@ h1 {
   height: 10px;
   background: var(--ink);
   opacity: 0;
+}
+
+.build-target.is-visible .pixel-build i {
   animation: pixel-block 620ms steps(3, end) both;
   animation-delay: calc(var(--row) * 120ms + var(--i) * 45ms);
 }
@@ -850,12 +852,109 @@ h1 {
 }
 
 .hero-figure.build-ready.is-visible .diagram-joints circle {
-  animation: node-in 400ms steps(2, end) forwards;
-  animation-delay: 950ms;
+  animation:
+    node-in 400ms steps(2, end) 950ms forwards,
+    node-pulse 2.2s ease-in-out 1.4s infinite alternate;
 }
 
 @keyframes node-in {
   to { transform: scale(1); }
+}
+
+@keyframes node-pulse {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(1.7); opacity: 0.55; }
+}
+
+/* ---- continuous motion (still transform / opacity only) ---- */
+
+.hero {
+  position: relative;
+}
+
+.hero > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.pixel-ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pixel-ambient i {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: 8px;
+  height: 8px;
+  background: var(--rule-strong);
+  opacity: 0.3;
+  animation: ambient-float 9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--d) * -1s);
+}
+
+@keyframes ambient-float {
+  from { transform: translate3d(0, 12px, 0); opacity: 0.18; }
+  to { transform: translate3d(6px, -18px, 0); opacity: 0.45; }
+}
+
+.ticker {
+  overflow: hidden;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper-soft);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-run 28s linear infinite;
+}
+
+.ticker-track span {
+  display: inline-block;
+  padding: 0.9rem 1rem 0.9rem 0;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@keyframes ticker-run {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.scroll-progress i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0));
+}
+
+.wordmark:hover,
+nav a:hover,
+.game-title:hover {
+  animation: nudge 260ms steps(3, end) 1;
+}
+
+@keyframes nudge {
+  0% { transform: translateX(0); }
+  33% { transform: translateX(2px); }
+  66% { transform: translateX(-2px); }
+  100% { transform: translateX(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

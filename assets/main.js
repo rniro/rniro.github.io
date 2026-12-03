@@ -3,7 +3,18 @@
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) return;
 
-  // 見出しを1文字ずつ span に分け、枠線→塗りつぶしで組み上がらせる
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+  );
+
+  // 見出しを1文字ずつ span に分け、表示時に枠線→塗りつぶしで組み上がらせる
   const buildTargets = document.querySelectorAll("h1, .feature-title, .game-title, .work-item h3");
   buildTargets.forEach((el) => {
     const text = el.textContent.trim();
@@ -22,6 +33,8 @@
       span.textContent = ch;
       el.appendChild(span);
     });
+    el.classList.add("build-target");
+    observer.observe(el);
   });
 
   // ヒーロー名にピクセルブロックの足場を重ねる
@@ -45,9 +58,10 @@
     figure.classList.add("build-ready");
     figure.querySelectorAll(".diagram-edges path").forEach((el, i) => el.style.setProperty("--i", i));
     figure.querySelectorAll(".diagram-nodes rect").forEach((el, i) => el.style.setProperty("--i", i));
+    observer.observe(figure);
   }
 
-  // スクロールで各要素が組み上がる（IntersectionObserver のみ）
+  // スクロールで各要素が組み上がる
   const revealTargets = document.querySelectorAll(
     ".section-label, .statement, .about-body, .about-meta, .feature, .work-item, .game, .hero-facts, .site-footer"
   );
@@ -55,18 +69,58 @@
     el.classList.add("reveal");
     const siblings = [...el.parentElement.children].filter((n) => n.classList.contains("reveal"));
     el.style.setProperty("--d", Math.max(0, siblings.indexOf(el)));
+    observer.observe(el);
   });
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
+  // ヒーローに漂うピクセル（transform のみ、低速）
+  const hero = document.querySelector(".hero");
+  if (hero) {
+    const ambient = document.createElement("div");
+    ambient.className = "pixel-ambient";
+    ambient.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 14; i++) {
+      const block = document.createElement("i");
+      block.style.setProperty("--x", (i * 37) % 97);
+      block.style.setProperty("--y", (i * 61) % 83);
+      block.style.setProperty("--d", i * 0.7);
+      ambient.appendChild(block);
+    }
+    hero.appendChild(ambient);
+  }
+
+  // セクション間に流れるテープ（2枚複製でシームレス）
+  const about = document.getElementById("about");
+  if (about) {
+    const ticker = document.createElement("div");
+    ticker.className = "ticker";
+    ticker.setAttribute("aria-hidden", "true");
+    const items =
+      "SERVER OPS / DOCKER / VIRTUAL MACHINES / VIRTUAL NETWORKS / AI AGENTS / MINECRAFT / ";
+    ticker.innerHTML = `<div class="ticker-track"><span>${items}</span><span>${items}</span></div>`;
+    about.before(ticker);
+  }
+
+  // ページ上部のスクロール進捗バー
+  const progress = document.createElement("div");
+  progress.className = "scroll-progress";
+  progress.setAttribute("aria-hidden", "true");
+  progress.innerHTML = "<i></i>";
+  document.body.appendChild(progress);
+  let ticking = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const value = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    progress.firstElementChild.style.setProperty("--p", value);
+    ticking = false;
+  };
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
     },
-    { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+    { passive: true }
   );
-  revealTargets.forEach((el) => observer.observe(el));
-  if (figure) observer.observe(figure);
+  update();
 })();
