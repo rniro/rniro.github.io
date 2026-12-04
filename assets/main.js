@@ -90,7 +90,7 @@
 
   // スクロールで各要素が組み上がる
   const revealTargets = document.querySelectorAll(
-    ".section-label, .statement, .about-body, .about-meta, .feature, .work-item, .game, .hero-facts, .site-footer"
+    ".section-label, .statement, .about-body, .about-meta, .feature, .work-entry, .work-item, .game, .hero-facts, .site-footer"
   );
   revealTargets.forEach((el) => {
     el.classList.add("reveal");
@@ -144,6 +144,10 @@
   progress.innerHTML = "<i></i>";
   document.body.appendChild(progress);
   const heroEl = document.querySelector(".hero");
+  const navLinks = [...document.querySelectorAll('nav a[href^="#"]')];
+  const navSections = navLinks
+    .map((link) => ({ link, sec: document.querySelector(link.hash) }))
+    .filter(({ sec }) => sec);
   let ticking = false;
   const update = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -153,6 +157,24 @@
     if (heroEl) {
       heroEl.style.setProperty("--hpar", Math.min(window.scrollY, 700) * 0.06 + "px");
     }
+    // ナビの現在地（header 直下を通過した最後のセクション）
+    let currentId = "";
+    navSections.forEach(({ link, sec }) => {
+      if (sec.getBoundingClientRect().top <= 96) currentId = link.hash.slice(1);
+    });
+    // ページ最下部では最終セクションが基準線に届かないため強制
+    if (
+      navSections.length &&
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
+    ) {
+      currentId = navSections[navSections.length - 1].link.hash.slice(1);
+    }
+    navLinks.forEach((link) => {
+      const on = link.hash.slice(1) === currentId;
+      link.classList.toggle("is-current", on);
+      if (on) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
     ticking = false;
   };
   window.addEventListener(

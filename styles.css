@@ -208,6 +208,15 @@ nav a:hover::after {
   transform: scaleX(1);
 }
 
+/* スクロールスパイ: 現在のセクションを示す */
+nav a.is-current {
+  color: var(--ink);
+}
+
+nav a.is-current::after {
+  transform: scaleX(1);
+}
+
 nav a:hover {
   color: var(--ink);
 }
@@ -611,6 +620,72 @@ figcaption {
   text-wrap: pretty;
 }
 
+/* ---- selected works ---- */
+
+.works {
+  margin-bottom: 4.5rem;
+}
+
+.works-label {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+
+.works-list {
+  border-top: 1px solid var(--rule);
+}
+
+.work-entry {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  column-gap: 2rem;
+  align-items: baseline;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.work-num {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.work-entry h3 {
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  margin-bottom: 0.5rem;
+  transition: color 0.2s steps(3, end);
+}
+
+.work-entry:hover h3 {
+  color: var(--accent);
+}
+
+.work-entry p {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+
+.work-stack {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  white-space: nowrap;
+  text-align: right;
+}
+
 /* ---- games ---- */
 
 .games-grid {
@@ -732,6 +807,17 @@ figcaption {
   .feature-title,
   .feature-body {
     grid-column: 1 / -1;
+  }
+
+  .work-entry {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    row-gap: 0.75rem;
+  }
+
+  .work-stack {
+    grid-column: 2;
+    text-align: left;
+    white-space: normal;
   }
 
   .feature-body {
