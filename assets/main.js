@@ -4,6 +4,24 @@
   if (reduced) return;
   const mobile = window.matchMedia("(max-width: 640px)").matches;
 
+  // 起動時ピクセルワイプ（斜めにブロックが消えて中身が現れる。transform のみ）
+  const boot = document.createElement("div");
+  boot.className = "boot";
+  boot.setAttribute("aria-hidden", "true");
+  const bootCols = mobile ? 6 : 12;
+  const bootRows = mobile ? 10 : 8;
+  boot.style.setProperty("--cols", bootCols);
+  boot.style.setProperty("--rows", bootRows);
+  for (let r = 0; r < bootRows; r++) {
+    for (let c = 0; c < bootCols; c++) {
+      const block = document.createElement("i");
+      block.style.setProperty("--d", r + c);
+      boot.appendChild(block);
+    }
+  }
+  document.body.appendChild(boot);
+  setTimeout(() => boot.remove(), 1600);
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -59,6 +77,14 @@
     figure.classList.add("build-ready");
     figure.querySelectorAll(".diagram-edges path").forEach((el, i) => el.style.setProperty("--i", i));
     figure.querySelectorAll(".diagram-nodes rect").forEach((el, i) => el.style.setProperty("--i", i));
+    // 線の上をデータが流れる破線レイヤー（stroke のみ）
+    const edges = figure.querySelector(".diagram-edges");
+    if (edges) {
+      const flow = edges.cloneNode(true);
+      flow.classList.remove("diagram-edges");
+      flow.classList.add("diagram-flow");
+      edges.after(flow);
+    }
     observer.observe(figure);
   }
 
@@ -117,11 +143,16 @@
   progress.setAttribute("aria-hidden", "true");
   progress.innerHTML = "<i></i>";
   document.body.appendChild(progress);
+  const heroEl = document.querySelector(".hero");
   let ticking = false;
   const update = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const value = max > 0 ? Math.min(1, window.scrollY / max) : 0;
     progress.firstElementChild.style.setProperty("--p", value);
+    // ヒーローの緩やかなパララックス（transform のみ・上限つき）
+    if (heroEl) {
+      heroEl.style.setProperty("--hpar", Math.min(window.scrollY, 700) * 0.06 + "px");
+    }
     ticking = false;
   };
   window.addEventListener(

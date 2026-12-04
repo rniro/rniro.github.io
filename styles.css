@@ -131,6 +131,25 @@ ul {
   color: var(--accent);
 }
 
+/* 表示時にラベルの右へアクセントの線が伸びる */
+.section-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  align-self: center;
+  background: var(--accent);
+  transform-origin: left center;
+}
+
+.section-label.reveal::after {
+  transform: scaleX(0);
+}
+
+.section-label.reveal.is-visible::after {
+  transform: scaleX(1);
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 350ms;
+}
+
 /* ---- header ---- */
 
 .site-header {
@@ -165,10 +184,28 @@ nav a {
   display: inline-flex;
   align-items: baseline;
   gap: 0.5rem;
+  position: relative;
   font-size: 0.8125rem;
   letter-spacing: 0.01em;
   color: var(--muted);
   transition: color 0.2s ease;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms steps(4, end);
+}
+
+nav a:hover::after {
+  transform: scaleX(1);
 }
 
 nav a:hover {
@@ -231,6 +268,12 @@ nav a:hover {
   border-radius: 50%;
   background: var(--accent);
   flex: none;
+  animation: dot-pulse 2.4s step-end infinite;
+}
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
 }
 
 h1 {
@@ -308,6 +351,7 @@ h1 {
   padding: 2rem 2rem 1.5rem;
   background: var(--paper-soft);
   border: 1px solid var(--rule);
+  transform: translate3d(0, calc(var(--hpar, 0px) * 0.5), 0);
 }
 
 .diagram {
@@ -517,11 +561,23 @@ figcaption {
   font-size: 0.6875rem;
   letter-spacing: 0.04em;
   color: var(--muted);
+  transition: color 0.18s ease, transform 0.18s steps(2, end);
+}
+
+.tags li:hover {
+  color: var(--ink);
+  transform: translateY(-2px);
 }
 
 .tags li::before {
   content: "/ ";
   color: var(--rule-strong);
+  transition: color 0.18s ease;
+}
+
+.feature:hover .tags li::before,
+.work-item:hover .tags li::before {
+  color: var(--accent);
 }
 
 .work-duo {
@@ -588,6 +644,11 @@ figcaption {
   font-weight: 400;
   line-height: 1.3;
   letter-spacing: 0;
+  transition: color 0.25s steps(3, end);
+}
+
+.game-title:hover {
+  color: var(--accent);
 }
 
 .game-offset .game-title {
@@ -633,6 +694,10 @@ figcaption {
 
 .site-footer a:hover {
   color: var(--accent);
+}
+
+.site-footer a:hover .arrow {
+  transform: translate(1px, -1px);
 }
 
 /* ---- responsive ---- */
@@ -815,6 +880,23 @@ h1 {
   position: relative;
 }
 
+/* 名前の横で点滅するブロックカーソル（Minecraft のチャット風） */
+h1::after {
+  content: "";
+  display: inline-block;
+  width: 0.09em;
+  height: 0.58em;
+  margin-left: 0.12em;
+  background: var(--accent);
+  vertical-align: baseline;
+  animation: caret-blink 1.2s step-end infinite;
+}
+
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
 .build-char {
   display: inline-block;
 }
@@ -938,6 +1020,30 @@ h1 {
   to { transform: scale(1.7); opacity: 0.55; }
 }
 
+/* 線の上をデータが流れる破線レイヤー（JS が cloned、stroke のみ） */
+.diagram-flow {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  opacity: 0;
+  transition: opacity 600ms ease 1.8s;
+}
+
+.hero-figure.build-ready.is-visible .diagram-flow {
+  opacity: 1;
+}
+
+.diagram-flow path {
+  stroke-dasharray: 5 9;
+}
+
+.hero-figure.build-ready.is-visible .diagram-flow path {
+  animation: flow-run 900ms linear 1.8s infinite;
+}
+
+@keyframes flow-run {
+  to { stroke-dashoffset: -14; }
+}
+
 /* ---- continuous motion (still transform / opacity only) ---- */
 
 .hero {
@@ -954,6 +1060,7 @@ h1 {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+  transform: translate3d(0, calc(var(--hpar, 0px) * -0.4), 0);
 }
 
 .pixel-ambient i {
@@ -1018,7 +1125,9 @@ h1 {
 
 .wordmark:hover,
 nav a:hover,
-.game-title:hover {
+.game-title:hover,
+.feature-title:hover,
+.work-item h3:hover {
   animation: nudge 260ms steps(3, end) 1;
 }
 
@@ -1058,6 +1167,32 @@ nav a:hover,
   50% { transform: rotate(45deg) translate(4px, 4px); opacity: 1; }
 }
 
+/* ---- boot wipe (JS が生成。transform のみ) ---- */
+
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 12), 1fr);
+  grid-template-rows: repeat(var(--rows, 8), 1fr);
+  pointer-events: none;
+}
+
+.boot i {
+  background: var(--ink);
+  transform: scale(1.04);
+  animation: boot-out 420ms steps(3, end) forwards;
+  animation-delay: calc(var(--d, 0) * 26ms);
+}
+
+@keyframes boot-out {
+  to {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1067,6 +1202,9 @@ nav a:hover,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
