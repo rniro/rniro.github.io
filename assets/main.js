@@ -99,6 +99,12 @@
     observer.observe(el);
   });
 
+  // セクション・フッターの区切り線を左から描画（JS・アニメ許可時のみ。それ以外は通常ボーダー）
+  document.querySelectorAll(".section, .site-footer").forEach((el) => {
+    el.classList.add("line-armed");
+    observer.observe(el);
+  });
+
   // ヒーローに漂うピクセル（transform のみ、低速）
   const hero = document.querySelector(".hero");
   if (hero) {
