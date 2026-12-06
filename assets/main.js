@@ -90,7 +90,7 @@
 
   // スクロールで各要素が組み上がる
   const revealTargets = document.querySelectorAll(
-    ".section-label, .statement, .about-body, .about-meta, .feature, .work-entry, .work-item, .game, .hero-facts, .site-footer"
+    ".section-label, .statement, .about-body, .about-meta, .feature, .work-entry, .work-item, .game, .lab-intro, .lab-spec, .hero-facts, .site-footer"
   );
   revealTargets.forEach((el) => {
     el.classList.add("reveal");
@@ -164,9 +164,11 @@
       heroEl.style.setProperty("--hpar", Math.min(window.scrollY, 700) * 0.06 + "px");
     }
     // ナビの現在地（header 直下を通過した最後のセクション）
+    // 基準線は scroll-padding-top と揃える（ナビから飛んだ着地位置でそのセクションが点灯する）
+    const line = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 96;
     let currentId = "";
     navSections.forEach(({ link, sec }) => {
-      if (sec.getBoundingClientRect().top <= 96) currentId = link.hash.slice(1);
+      if (sec.getBoundingClientRect().top <= line + 1) currentId = link.hash.slice(1);
     });
     // ページ最下部では最終セクションが基準線に届かないため強制
     if (

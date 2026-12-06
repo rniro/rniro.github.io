@@ -53,6 +53,7 @@ FORM: Asymmetric 12-column grid, tight display typography, generous body leading
           <a href="#about"><span class="nav-index" aria-hidden="true">01</span>About</a>
           <a href="#work"><span class="nav-index" aria-hidden="true">02</span>Work</a>
           <a href="#games"><span class="nav-index" aria-hidden="true">03</span>Games</a>
+          <a href="#lab"><span class="nav-index" aria-hidden="true">04</span>Lab</a>
         </nav>
       </div>
     </header>
@@ -351,6 +352,64 @@ FORM: Asymmetric 12-column grid, tight display typography, generous body leading
           <p class="note games-note">
             Windows を手に入れたら、Minecraft の統合版（Bedrock Edition）も試してみたいと考えております (*´∀｀*)
           </p>
+        </div>
+      </section>
+
+      <section id="lab" class="section" aria-labelledby="lab-title">
+        <div class="wrap">
+          <p class="section-label"><span>04</span>Lab</p>
+
+          <div class="lab-intro">
+            <h2 id="lab-title" class="lab-title">外から見える一台と、<br />内側でつながるすべて。</h2>
+            <div class="lab-copy">
+              <p>
+                小さな VPS が入口のバッファを担い、内部はメッシュ VPN で Mac・自宅 VM・
+                別のホストと専用アドレスで結ばれております。名前解決、Git と CI、
+                監視、ログの回収までを内側だけで完結させる構成です。
+              </p>
+              <p class="note">
+                表は実測した現在の構成です。内部アドレスなどの詳細は公開しておりません。
+              </p>
+            </div>
+          </div>
+
+          <figure class="lab-figure">
+            <dl class="lab-spec">
+              <div>
+                <dt>Host</dt>
+                <dd>Ubuntu 24.04 LTS / 1 vCPU / 961 MiB RAM / 9.8 GB SSD</dd>
+              </div>
+              <div>
+                <dt>Edge</dt>
+                <dd>nginx — 公開ホスト 25 件のリバースプロキシと、Minecraft 用 stream 中継（SNI 分岐で 4 ポート）</dd>
+              </div>
+              <div>
+                <dt>Mesh</dt>
+                <dd>ZeroTier — 専用アドレスのプライベートネットワーク 1 本、ピア 8 台</dd>
+              </div>
+              <div>
+                <dt>DNS</dt>
+                <dd>Technitium — 内部ホスト名の名前解決を内側だけで配信</dd>
+              </div>
+              <div>
+                <dt>Git / CI</dt>
+                <dd>Gitea — 構成とコードの置き場を内部に保持</dd>
+              </div>
+              <div>
+                <dt>Monitor</dt>
+                <dd>自作ステータスページ — 17 監視・60 秒更新・10 日分の履歴（30 分刻み）</dd>
+              </div>
+              <div>
+                <dt>Guard</dt>
+                <dd>fail2ban — 3 jail（SSH / 不正パス / 再犯）と ufw で入口を制限</dd>
+              </div>
+              <div>
+                <dt>Publish</dt>
+                <dd>Cloudflare Tunnel — 外部公開は必要なサービスだけ</dd>
+              </div>
+            </dl>
+            <figcaption>Fig. 02 — Gateway VPS stack</figcaption>
+          </figure>
         </div>
       </section>
     </main>
