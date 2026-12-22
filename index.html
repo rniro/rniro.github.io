@@ -1,10 +1,3 @@
-<!--
-THESIS: An editorial infrastructure profile that reads like a printed index, not a landing-page template.
-OWN-WORLD: Warm off-white paper, charcoal type, hairline rules, and a single ink-blue accent used sparingly.
-STORY: The visitor meets the name first, then the work, then the person — in that order.
-FIRST VIEWPORT: A quiet meta line, an oversized wordmark, and a hairline network diagram.
-FORM: Asymmetric 12-column grid, tight display typography, generous body leading, no cards, no shadows, no gradients.
--->
 <!doctype html>
 <html lang="ja">
   <head>
@@ -33,12 +26,12 @@ FORM: Asymmetric 12-column grid, tight display typography, generous body leading
       content="サーバー、ネットワーク、インフラ、AIについて。rniroのポートフォリオ。"
     />
     <meta name="twitter:image" content="https://rniro.github.io/assets/og-image.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="canonical" href="https://rniro.github.io/" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="rniro" />
+    <meta property="og:image:alt" content="rniro — Infrastructure &amp; AI" />
+    <link rel="preload" href="./assets/fonts/monocraft.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="./assets/fonts/dotgothic16.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
     <script src="./assets/main.js" defer></script>
@@ -51,9 +44,9 @@ FORM: Asymmetric 12-column grid, tight display typography, generous body leading
         <a class="wordmark" href="#top" aria-label="rniroのトップへ">rniro</a>
         <nav aria-label="ページ内ナビゲーション">
           <a href="#about"><span class="nav-index" aria-hidden="true">01</span>About</a>
-          <a href="#work"><span class="nav-index" aria-hidden="true">02</span>Work</a>
-          <a href="#games"><span class="nav-index" aria-hidden="true">03</span>Games</a>
-          <a href="#lab"><span class="nav-index" aria-hidden="true">04</span>Lab</a>
+          <a href="#lab"><span class="nav-index" aria-hidden="true">02</span>Lab</a>
+          <a href="#work"><span class="nav-index" aria-hidden="true">03</span>Work</a>
+          <a href="#games"><span class="nav-index" aria-hidden="true">04</span>Games</a>
         </nav>
       </div>
     </header>
@@ -132,20 +125,12 @@ FORM: Asymmetric 12-column grid, tight display typography, generous body leading
                   <text x="210" y="298" text-anchor="middle">vm</text>
                 </g>
                 </svg>
-                <figcaption>Fig. 01 — Home lab topology</figcaption>
               </div>
+              <figcaption>Fig. 01 — Home lab topology</figcaption>
             </figure>
           </div>
 
           <dl class="hero-facts">
-            <div>
-              <dt>Location</dt>
-              <dd>Japan</dd>
-            </div>
-            <div>
-              <dt>OS</dt>
-              <dd>macOS</dd>
-            </div>
             <div>
               <dt>Focus</dt>
               <dd>Infrastructure / AI</dd>
@@ -182,14 +167,13 @@ FORM: Asymmetric 12-column grid, tight display typography, generous body leading
                 AI エージェントを使ったワークフローを試しています。
               </p>
               <p class="note">
-                現在は Minecraft サーバーを運営。個人プロジェクトは非公開ですが、
-                将来は OSS で Issue 報告や Pull Request を通じて貢献したいと考えています。
+                現在は Minecraft サーバーを運営しています。個人プロジェクトは非公開です。
+                お問い合わせは <a class="inline-link" href="https://github.com/rniro" target="_blank" rel="noreferrer">GitHub</a> までお願いします。
               </p>
               <p class="note name-note">
                 <span class="name-label">Name</span>
-                以前は miro という名前を使っておりましたが、同名のサービスなどと重なることが多かったため、
-                rniro に変更いたしました。rnicrosoft という詐欺サイトが m を rn で表していたのが印象に残り、
-                同じ要領で miro を rniro と表記しております。読み方は「ミロ」「ニロ」のいずれでも構いません (*´∀｀*)
+                以前は miro と名乗っていましたが、同名のサービスと重なることが多かったため、
+                rniro に変更しました。読み方は「ミロ」「ニロ」のいずれでも構いません (*´∀｀*)
               </p>
               <p class="note name-note">
                 <span class="name-label">Off duty</span>
@@ -216,148 +200,9 @@ FORM: Asymmetric 12-column grid, tight display typography, generous body leading
         </div>
       </section>
 
-      <section id="work" class="section" aria-labelledby="work-title">
-        <div class="wrap">
-          <p class="section-label"><span>02</span>Work</p>
-
-          <article class="feature">
-            <h2 id="work-title" class="feature-title">Infrastructure</h2>
-            <div class="feature-body">
-              <p>
-                サーバーの構築・監視運用を中心に、Docker、仮想マシン、
-                仮想ネットワークを組み合わせて環境を整えています。
-              </p>
-              <ul class="tags">
-                <li>Server ops</li>
-                <li>Monitoring</li>
-                <li>Docker</li>
-                <li>VMs</li>
-                <li>Networking</li>
-              </ul>
-            </div>
-          </article>
-
-          <div class="works">
-            <p class="works-label">Selected works</p>
-            <ol class="works-list">
-              <li class="work-entry">
-                <span class="work-num" aria-hidden="true">01</span>
-                <div class="work-main">
-                  <h3>mc-protocol-rs</h3>
-                  <p>Java 版と Bedrock 版を同じワールドで動かす、Rust 製マルチプロトコルサーバー</p>
-                </div>
-                <p class="work-stack">Rust / ECS / RakNet</p>
-              </li>
-              <li class="work-entry">
-                <span class="work-num" aria-hidden="true">02</span>
-                <div class="work-main">
-                  <h3>ロイロノート改造クライアント</h3>
-                  <p>本家の画面をそのまま読み込み、CSS とフォントだけ差し替えるデスクトップ / iPad クライアント</p>
-                </div>
-                <p class="work-stack">Electron / Expo</p>
-              </li>
-              <li class="work-entry">
-                <span class="work-num" aria-hidden="true">03</span>
-                <div class="work-main">
-                  <h3>ロイロノート MCP</h3>
-                  <p>AI エージェントからロイロノートを操作できるように拡張した MCP サーバー</p>
-                </div>
-                <p class="work-stack">TypeScript / pnpm</p>
-              </li>
-              <li class="work-entry">
-                <span class="work-num" aria-hidden="true">04</span>
-                <div class="work-main">
-                  <h3>Bedrock メニューパネル</h3>
-                  <p>メニュー・サーバー転送・Misskey 連携を行う Bedrock 用 Script API アドオン</p>
-                </div>
-                <p class="work-stack">Minecraft Script API</p>
-              </li>
-              <li class="work-entry">
-                <span class="work-num" aria-hidden="true">05</span>
-                <div class="work-main">
-                  <h3>Discord–Misskey–Minecraft ブリッジ</h3>
-                  <p>Minecraft・Discord・Misskey の投稿を相互中継する Bot</p>
-                </div>
-                <p class="work-stack">Node.js / discord.js</p>
-              </li>
-              <li class="work-entry">
-                <span class="work-num" aria-hidden="true">06</span>
-                <div class="work-main">
-                  <h3>AX ロール Bot</h3>
-                  <p>購入ロールの管理・カタログ・残高確認・更新を行う Bot</p>
-                </div>
-                <p class="work-stack">discord.js / SQLite</p>
-              </li>
-              <li class="work-entry">
-                <span class="work-num" aria-hidden="true">07</span>
-                <div class="work-main">
-                  <h3>0ch 掲示板</h3>
-                  <p>AI によるスレッド作成・返信 Bot が無人で動く小さな掲示板</p>
-                </div>
-                <p class="work-stack">Perl / Python / Ollama</p>
-              </li>
-            </ol>
-          </div>
-
-          <div class="work-duo">
-            <article class="work-item">
-              <h3>Development</h3>
-              <p>
-                個人プロジェクトは非公開ですが、Go と TypeScript を中心に、
-                Next.js / React / Node.js で組み立てています。
-                iOS アプリ開発にも関心を持っており、Mac を導入しましたので、
-                まだ着手はできていませんが、今後取り組む予定です。
-              </p>
-              <ul class="tags">
-                <li>Go</li>
-                <li>TypeScript</li>
-                <li>Next.js</li>
-                <li>React</li>
-                <li>Node.js</li>
-                <li>iOS (planned)</li>
-              </ul>
-            </article>
-            <article class="work-item">
-              <h3>AI workflow</h3>
-              <p>
-                GitHub Copilot、OpenCode、Manus、DeepSeek を日常的に使い、
-                CLI からエージェントまでを試しています。
-                LLM を使ったワークフローについても、試行を重ねております。
-              </p>
-              <ul class="tags">
-                <li>Copilot</li>
-                <li>OpenCode</li>
-                <li>Manus</li>
-                <li>DeepSeek</li>
-                <li>LLM</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="games" class="section" aria-labelledby="games-title">
-        <div class="wrap">
-          <p class="section-label"><span>03</span>Games</p>
-          <div class="games-grid">
-            <div class="game">
-              <p class="game-label">Favorite</p>
-              <h2 id="games-title" class="game-title">Minecraft</h2>
-            </div>
-            <div class="game game-offset">
-              <p class="game-label">Want to try</p>
-              <h2 class="game-title">VRChat</h2>
-            </div>
-          </div>
-          <p class="note games-note">
-            Windows を手に入れたら、Minecraft の統合版（Bedrock Edition）も試してみたいと考えております (*´∀｀*)
-          </p>
-        </div>
-      </section>
-
       <section id="lab" class="section" aria-labelledby="lab-title">
         <div class="wrap">
-          <p class="section-label"><span>04</span>Lab</p>
+          <p class="section-label"><span>02</span>Lab</p>
 
           <div class="lab-intro">
             <h2 id="lab-title" class="lab-title">外から見える一台と、<br />内側でつながるすべて。</h2>
@@ -408,16 +253,151 @@ FORM: Asymmetric 12-column grid, tight display typography, generous body leading
                 <dd>Cloudflare Tunnel — 外部公開は必要なサービスだけ</dd>
               </div>
             </dl>
-            <figcaption>Fig. 02 — Gateway VPS stack</figcaption>
+            <figcaption>Gateway VPS stack</figcaption>
           </figure>
         </div>
       </section>
+
+      <section id="work" class="section" aria-label="Work">
+        <div class="wrap">
+          <p class="section-label"><span>03</span>Work</p>
+
+          <article class="feature">
+            <h2 id="work-title" class="feature-title">Infrastructure</h2>
+            <div class="feature-body">
+              <p>
+                サーバーの構築・監視運用を中心に、Docker、仮想マシン、
+                仮想ネットワークを組み合わせて環境を整えています。
+              </p>
+              <ul class="tags">
+                <li>Server ops</li>
+                <li>Monitoring</li>
+                <li>Docker</li>
+                <li>VMs</li>
+                <li>Networking</li>
+              </ul>
+            </div>
+          </article>
+
+          <div class="works">
+            <p class="works-label">Selected works</p>
+            <ol class="works-list">
+              <li class="work-entry">
+                <span class="work-num" aria-hidden="true">01</span>
+                <div class="work-main">
+                  <h3>mc-protocol-rs</h3>
+                  <p>Java 版と Bedrock 版を同じワールドで動かす、Rust 製マルチプロトコルサーバー</p>
+                </div>
+                <p class="work-stack">Rust / ECS / RakNet</p>
+              </li>
+              <li class="work-entry">
+                <span class="work-num" aria-hidden="true">02</span>
+                <div class="work-main">
+                  <h3><a href="./loilonote-plus/">ロイロノート+分析AI<span class="arrow" aria-hidden="true">↗</span></a></h3>
+                  <p>ロイロノートを読みやすいテーマに変え、AI 分析アシスタントを足したクライアント（iPad / iPhone の Expo Go で起動）</p>
+                </div>
+                <p class="work-stack">Electron / Expo</p>
+              </li>
+              <li class="work-entry">
+                <span class="work-num" aria-hidden="true">03</span>
+                <div class="work-main">
+                  <h3>ロイロノート MCP</h3>
+                  <p>AI エージェントからロイロノートを操作できるように拡張した MCP サーバー</p>
+                </div>
+                <p class="work-stack">TypeScript / pnpm</p>
+              </li>
+              <li class="work-entry">
+                <span class="work-num" aria-hidden="true">04</span>
+                <div class="work-main">
+                  <h3>Bedrock メニューパネル</h3>
+                  <p>メニュー・サーバー転送・Misskey 連携を行う Bedrock 用 Script API アドオン</p>
+                </div>
+                <p class="work-stack">Minecraft Script API</p>
+              </li>
+              <li class="work-entry">
+                <span class="work-num" aria-hidden="true">05</span>
+                <div class="work-main">
+                  <h3>Discord–Misskey–Minecraft ブリッジ</h3>
+                  <p>Minecraft・Discord・Misskey の投稿を相互中継する Bot</p>
+                </div>
+                <p class="work-stack">Node.js / discord.js</p>
+              </li>
+              <li class="work-entry">
+                <span class="work-num" aria-hidden="true">06</span>
+                <div class="work-main">
+                  <h3>AX ロール Bot</h3>
+                  <p>購入ロールの管理・カタログ・残高確認・更新を行う Bot</p>
+                </div>
+                <p class="work-stack">discord.js / SQLite</p>
+              </li>
+              <li class="work-entry">
+                <span class="work-num" aria-hidden="true">07</span>
+                <div class="work-main">
+                  <h3>0ch 掲示板</h3>
+                  <p>AI によるスレッド作成・返信 Bot が無人で動く小さな掲示板</p>
+                </div>
+                <p class="work-stack">Perl / Python / Ollama</p>
+              </li>
+            </ol>
+            <p class="note works-note">個人プロジェクトのため、コードは非公開です。公開中のものだけリンクしています。</p>
+          </div>
+
+          <div class="work-duo">
+            <article class="work-item">
+              <h3>Development</h3>
+              <p>
+                個人プロジェクトは非公開です。Go と TypeScript を中心に、
+                Next.js / React / Node.js で組み立てています。
+              </p>
+              <ul class="tags">
+                <li>Go</li>
+                <li>TypeScript</li>
+                <li>Next.js</li>
+                <li>React</li>
+                <li>Node.js</li>
+              </ul>
+            </article>
+            <article class="work-item">
+              <h3>AI workflow</h3>
+              <p>
+                GitHub Copilot、OpenCode、Manus、DeepSeek を日常的に使い、
+                CLI からエージェントまでを試しています。
+                LLM を使ったワークフローを実践しています。
+              </p>
+              <ul class="tags">
+                <li>Copilot</li>
+                <li>OpenCode</li>
+                <li>Manus</li>
+                <li>DeepSeek</li>
+                <li>LLM</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="games" class="section" aria-labelledby="games-title">
+        <div class="wrap">
+          <p class="section-label"><span>04</span>Games</p>
+          <div class="games-grid">
+            <div class="game">
+              <p class="game-label">Favorite</p>
+              <h2 id="games-title" class="game-title">Minecraft</h2>
+            </div>
+            <div class="game game-offset">
+              <p class="game-label">Want to try</p>
+              <h2 class="game-title">VRChat</h2>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <p>rniro — 2026</p>
-        <p class="footer-note">Built with HTML &amp; CSS (*´∀｀*)</p>
+        <p class="footer-note">Built with HTML, CSS &amp; JS (*´∀｀*)</p>
         <a href="https://github.com/rniro/rniro" target="_blank" rel="noreferrer">
           GitHub<span class="arrow" aria-hidden="true">↗</span>
         </a>

@@ -5,28 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ロイロノート+分析AI — Expo Go で開く</title>
 <meta name="description" content="ロイロノート改造クライアント + AI分析アシスタント。Expo Go で開ける共有リンクとQRコード。">
+<link rel="canonical" href="https://rniro.github.io/loilonote-plus/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://rniro.github.io/loilonote-plus/" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:site_name" content="rniro" />
+<meta property="og:title" content="ロイロノート+分析AI — Expo Go で開く" />
+<meta property="og:description" content="ロイロノートに読みやすいテーマと AI 分析アシスタントを足したクライアント。iPad / iPhone の Expo Go で開けます。" />
+<meta property="og:image" content="https://rniro.github.io/loilonote-plus/icon.png" />
+<meta property="og:image:alt" content="ロイロノート+分析AI のアイコン" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="ロイロノート+分析AI — Expo Go で開く" />
+<meta name="twitter:description" content="ロイロノートに読みやすいテーマと AI 分析アシスタントを足したクライアント。iPad / iPhone の Expo Go で開けます。" />
+<meta name="twitter:image" content="https://rniro.github.io/loilonote-plus/icon.png" />
+<meta name="theme-color" content="#f6f5f2" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
 <style>
+  @font-face {
+    font-family: "Monocraft";
+    src: url("../assets/fonts/monocraft.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
   :root {
-    --paper: #f3efe6;
-    --sheet: #fbf9f3;
-    --ink: #17140f;
-    --ink-soft: #5c5546;
-    --accent: #bf3a1e;
-    --rule: #c9c0ab;
+    --paper: #f6f5f2;
+    --sheet: #ffffff;
+    --ink: #1f1e1b;
+    --ink-soft: #62605a;
+    --accent: #335d8a;
+    --rule: #d7d5cf;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: "Hiragino Sans", -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    font-family: "Helvetica Neue", "Hiragino Sans", -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
     line-height: 1.7;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
   main { max-width: 560px; margin: 0 auto; padding: 40px 20px 64px; }
   .head { display: flex; align-items: center; gap: 14px; }
   .head img { width: 64px; height: 64px; border-radius: 12px; border: 1px solid var(--rule); }
-  .kicker { font-size: 11px; letter-spacing: 0.22em; color: var(--ink-soft); margin: 0; }
-  h1 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 26px; margin: 2px 0 0; }
+  .kicker { font-family: "Monocraft", ui-monospace, monospace; font-size: 12px; letter-spacing: 0.18em; color: var(--ink-soft); margin: 0; }
+  h1 { font-size: 26px; margin: 2px 0 0; }
   .lead { color: var(--ink-soft); font-size: 14px; margin: 18px 0 0; }
   .qr-box {
     margin-top: 28px;
@@ -49,18 +75,18 @@
     font-size: 15px;
     letter-spacing: 0.04em;
   }
-  .open-btn:hover { background: #8f2a14; }
+  .open-btn:hover { background: #244468; }
+  .open-btn:focus-visible { outline-color: var(--ink); }
   .link-box {
     margin-top: 12px;
     border: 1px solid var(--rule);
     background: var(--sheet);
     padding: 10px 12px;
-    font-size: 11px;
+    font-size: 12px;
     word-break: break-all;
     color: var(--ink-soft);
   }
   h2 {
-    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
     font-size: 18px;
     margin: 34px 0 10px;
     padding-bottom: 6px;
@@ -74,7 +100,7 @@
     margin-top: 40px;
     padding-top: 14px;
     border-top: 1px solid var(--rule);
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--ink-soft);
   }
 </style>
@@ -82,7 +108,7 @@
 <body>
 <main>
   <div class="head">
-    <img src="icon.png" alt="アプリのアイコン">
+    <img src="icon.png" alt="アプリのアイコン" width="64" height="64">
     <div>
       <p class="kicker">LOILO NOTE+ AI ANALYZER</p>
       <h1>ロイロノート+分析AI</h1>
@@ -94,7 +120,7 @@
   </p>
 
   <div class="qr-box">
-    <img src="qr.png" alt="Expo Go で開くQRコード">
+    <img src="qr.png" alt="Expo Go で開くQRコード" width="220" height="220">
     <p class="qr-note">Expo Go の「QRコードをスキャン」で読み取ってください</p>
   </div>
 
@@ -120,7 +146,8 @@
   </ul>
 
   <footer>
-    非公式の改造クライアントです。LoiLo社とは関係ありません。学校のルールに従って使用してください。
+    非公式の改造クライアントです。LoiLo社とは関係ありません。学校のルールに従って使用してください。<br />
+    <a href="../" style="color: var(--ink);">rniro のトップへ戻る</a>
   </footer>
 </main>
 </body>
