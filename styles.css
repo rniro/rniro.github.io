@@ -120,6 +120,18 @@ ul {
 
 /* ---- layout ---- */
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .wrap {
   width: min(1120px, calc(100% - 3rem));
   margin-inline: auto;
@@ -974,6 +986,10 @@ figcaption {
 }
 
 @media (max-width: 640px) {
+  .lead {
+    font-size: 1.125rem;
+  }
+
   .wrap {
     width: min(1120px, calc(100% - 2rem));
   }

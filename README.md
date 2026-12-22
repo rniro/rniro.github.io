@@ -14,6 +14,7 @@ Fonts are self-hosted: Latin uses Monocraft (SIL OFL 1.1, `assets/fonts/OFL.txt`
 - `assets/main.js` — scroll progress, nav scrollspy, reveal animations (disabled under `prefers-reduced-motion`)
 - `404.html` — not-found page
 - `sitemap.xml` / `robots.txt`
+- `LICENSE` — MIT (fonts keep their own OFL licenses)
 
 ## Local preview
 
